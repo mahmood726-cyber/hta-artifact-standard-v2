@@ -11,7 +11,7 @@
 'use strict';
 
 // Environment-aware module loading
-let PerformanceEngineRef, SIMDVectorizerRef, ComputationCacheRef, MemoryPoolRef, EnvironmentRef;
+var PerformanceEngineRef, SIMDVectorizerRef, ComputationCacheRef, MemoryPoolRef, EnvironmentRef;
 
 if (typeof module !== 'undefined' && module.exports) {
     // Node.js environment
@@ -45,7 +45,7 @@ if (!EnvironmentRef) {
 }
 
 // Global performance engine instance
-let engine = null;
+var engine = null;
 const simd = SIMDVectorizerRef ? new SIMDVectorizerRef() : null;
 const cache = ComputationCacheRef ? new ComputationCacheRef({ maxSize: 500, ttl: 600000 }) : null;
 const memoryPool = MemoryPoolRef ? new MemoryPoolRef() : null;

@@ -9,7 +9,7 @@
  * - Delta computation and summary statistics
  */
 
-let OmanGuidanceRef = (function resolveOmanGuidance() {
+var OmanGuidanceRef = (function resolveOmanGuidance() {
     if (typeof globalThis !== 'undefined' && globalThis.OmanHTAGuidance) {
         return globalThis.OmanHTAGuidance;
     }

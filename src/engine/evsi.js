@@ -21,7 +21,7 @@
  * - Deterministic via PCG32 seeded RNG
  */
 
-let PCG32Ref = (function resolvePCG32() {
+var PCG32Ref = (function resolvePCG32() {
     if (typeof globalThis !== 'undefined' && globalThis.PCG32) {
         return globalThis.PCG32;
     }
@@ -35,7 +35,7 @@ let PCG32Ref = (function resolvePCG32() {
     return null;
 })();
 
-let KahanSumRef = (function resolveKahan() {
+var KahanSumRef = (function resolveKahan() {
     if (typeof globalThis !== 'undefined' && globalThis.KahanSum) {
         return globalThis.KahanSum;
     }

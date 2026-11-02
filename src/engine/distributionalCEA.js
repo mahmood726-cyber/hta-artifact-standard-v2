@@ -23,7 +23,7 @@
 
 'use strict';
 
-let PCG32Ref = (function resolvePCG32() {
+var PCG32Ref = (function resolvePCG32() {
     if (typeof globalThis !== 'undefined' && globalThis.PCG32) {
         return globalThis.PCG32;
     }
@@ -37,7 +37,7 @@ let PCG32Ref = (function resolvePCG32() {
     return null;
 })();
 
-let KahanRef = (function resolveKahan() {
+var KahanRef = (function resolveKahan() {
     if (typeof globalThis !== 'undefined' && globalThis.KahanSum) {
         return globalThis.KahanSum;
     }

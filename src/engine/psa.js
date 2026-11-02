@@ -12,7 +12,7 @@
  * - Summary statistics with confidence intervals
  */
 
-let OmanGuidanceRef = (function resolveOmanGuidance() {
+var OmanGuidanceRef = (function resolveOmanGuidance() {
     if (typeof globalThis !== 'undefined' && globalThis.OmanHTAGuidance) {
         return globalThis.OmanHTAGuidance;
     }
@@ -26,7 +26,7 @@ let OmanGuidanceRef = (function resolveOmanGuidance() {
     return null;
 })();
 
-let guidanceDefaults = OmanGuidanceRef?.defaults || {
+var guidanceDefaults = OmanGuidanceRef?.defaults || {
     discount_rate_costs: 0.03,
     discount_rate_qalys: 0.03,
     currency: 'OMR',

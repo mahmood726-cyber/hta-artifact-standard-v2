@@ -12,7 +12,7 @@
  * - Prevalence-based or incidence-based eligible population
  */
 
-let OmanGuidanceRef = (function resolveOmanGuidance() {
+var OmanGuidanceRef = (function resolveOmanGuidance() {
     if (typeof globalThis !== 'undefined' && globalThis.OmanHTAGuidance) {
         return globalThis.OmanHTAGuidance;
     }
@@ -26,7 +26,7 @@ let OmanGuidanceRef = (function resolveOmanGuidance() {
     return null;
 })();
 
-let guidanceDefaults = OmanGuidanceRef?.defaults || {
+var guidanceDefaults = OmanGuidanceRef?.defaults || {
     discount_rate_costs: 0.03,
     currency: 'OMR'
 };

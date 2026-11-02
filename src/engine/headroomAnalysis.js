@@ -12,7 +12,7 @@
  * - Kahan summation for numerical stability
  */
 
-let KahanRef = (function resolveKahan() {
+var KahanRef = (function resolveKahan() {
     if (typeof globalThis !== 'undefined' && globalThis.KahanSum) {
         return globalThis.KahanSum;
     }

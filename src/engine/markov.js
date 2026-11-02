@@ -12,7 +12,7 @@
  * - State trace recording
  */
 
-let OmanGuidanceRef = (function resolveOmanGuidance() {
+var OmanGuidanceRef = (function resolveOmanGuidance() {
     if (typeof globalThis !== 'undefined' && globalThis.OmanHTAGuidance) {
         return globalThis.OmanHTAGuidance;
     }
@@ -26,7 +26,7 @@ let OmanGuidanceRef = (function resolveOmanGuidance() {
     return null;
 })();
 
-let guidanceDefaults = OmanGuidanceRef?.defaults || {
+var guidanceDefaults = OmanGuidanceRef?.defaults || {
     discount_rate_costs: 0.03,
     discount_rate_qalys: 0.03,
     currency: 'OMR'
@@ -63,10 +63,10 @@ function resolveDependency(globalName, requirePath, exportName) {
     return null;
 }
 
-let KahanSumRef = resolveDependency('KahanSum', '../utils/kahan', 'KahanSum');
-let ExpressionParserRef = resolveDependency('ExpressionParser', '../parser/expression', 'ExpressionParser');
-let LifeTableRef = resolveDependency('LifeTable', '../utils/lifetable', 'LifeTable');
-let PerformanceRef = (typeof globalThis !== 'undefined' &&
+var KahanSumRef = resolveDependency('KahanSum', '../utils/kahan', 'KahanSum');
+var ExpressionParserRef = resolveDependency('ExpressionParser', '../parser/expression', 'ExpressionParser');
+var LifeTableRef = resolveDependency('LifeTable', '../utils/lifetable', 'LifeTable');
+var PerformanceRef = (typeof globalThis !== 'undefined' &&
     globalThis.performance &&
     typeof globalThis.performance.now === 'function')
     ? globalThis.performance
@@ -572,22 +572,24 @@ class MarkovEngine {
                 }
             }
 
-            // Apply half-cycle correction
+            // Within-cycle correction. Rewards are evaluated at time points t = 0..N (N = totalCycles); each method
+            // must cover exactly N cycles of person-time:
+            //   'trapezoidal'   weight 0.5 at t = 0 and t = N, 1 in between (heemod "life-table");
+            //   'start'/'none'  start-of-cycle membership, t = 0..N-1 (heemod "beginning");
+            //   'end'           end-of-cycle membership, t = 1..N (heemod "end").
             let hccFactor = 1.0;
             if (hccMethod === 'trapezoidal') {
                 if (cycle === 0 || cycle === totalCycles) {
                     hccFactor = 0.5;
                 }
-            } else if (hccMethod === 'start') {
-                if (cycle === 0) {
-                    hccFactor = 0.5;
-                }
             } else if (hccMethod === 'end') {
-                if (cycle === totalCycles) {
-                    hccFactor = 0.5;
+                if (cycle === 0) {
+                    hccFactor = 0;
                 }
+            } else if (cycle === totalCycles) {
+                // 'start' and 'none' (and any unrecognised value): the state at t = N starts no further cycle
+                hccFactor = 0;
             }
-            // 'none' = no adjustment
 
             // Life-years should represent time alive. By default, absorbing
             // dead states contribute zero LY unless explicitly overridden.

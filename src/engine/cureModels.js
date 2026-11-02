@@ -15,7 +15,7 @@
  * - Lambert PC (2007). Stata J 7:351-375.
  */
 
-let KahanSumRef = (function resolveKahanSum() {
+var KahanSumRef = (function resolveKahanSum() {
     if (typeof globalThis !== 'undefined' && globalThis.KahanSum) {
         return globalThis.KahanSum;
     }
@@ -30,7 +30,7 @@ let KahanSumRef = (function resolveKahanSum() {
     return null;
 })();
 
-let PCG32Ref = (function resolvePCG32() {
+var PCG32Ref = (function resolvePCG32() {
     if (typeof globalThis !== 'undefined' && globalThis.PCG32) {
         return globalThis.PCG32;
     }
