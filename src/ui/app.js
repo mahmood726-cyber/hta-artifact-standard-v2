@@ -825,8 +825,13 @@ class HTAApp {
             s.ci_lower_icer ? `£${Math.round(s.ci_lower_icer).toLocaleString()}` : '-';
         document.getElementById('psa-ci-upper').textContent =
             s.ci_upper_icer ? `£${Math.round(s.ci_upper_icer).toLocaleString()}` : '-';
+        // The card shows the probability at the primary threshold and says which threshold that is (B7 K4).
+        const primaryWtp = s.primary_wtp ?? r.primary_wtp;
+        const primaryProb = s.prob_ce?.[primaryWtp];
+        document.getElementById('psa-prob-ce-label').textContent =
+            'Probability CE at ' + Number(primaryWtp).toLocaleString('en-GB') + ' ' + (this.project?.settings?.currency || 'GBP') + '/QALY';
         document.getElementById('psa-prob-ce').textContent =
-            s.prob_ce_30k ? `${(s.prob_ce_30k * 100).toFixed(1)}%` : '-';
+            Number.isFinite(primaryProb) ? `${(primaryProb * 100).toFixed(1)}%` : '-';
 
         this.renderCEPlane();
         this.renderCEAC();
@@ -855,11 +860,12 @@ class HTAApp {
             });
         }
 
-        // WTP line at £30k
+        // Threshold line at the primary willingness-to-pay (B7 K4; it was drawn at 30,000 whatever the threshold)
+        const lineWtp = r.summary?.primary_wtp ?? r.primary_wtp;
         const maxQ = Math.max(...r.scatter.incremental_qalys.map(Math.abs)) * 1.2;
         const wtpLine = [
-            { x: -maxQ, y: -maxQ * 30000 },
-            { x: maxQ, y: maxQ * 30000 }
+            { x: -maxQ, y: -maxQ * lineWtp },
+            { x: maxQ, y: maxQ * lineWtp }
         ];
 
         this.charts.cePlane = new Chart(ctx, {
@@ -874,7 +880,7 @@ class HTAApp {
                         pointRadius: 2
                     },
                     {
-                        label: 'WTP £30k',
+                        label: 'WTP ' + Number(lineWtp).toLocaleString('en-GB') + ' ' + (this.project?.settings?.currency || 'GBP'),
                         data: wtpLine,
                         type: 'line',
                         borderColor: '#dc2626',
